@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM THEME CONFIGURATION
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Color Palette - Warm Neutrals & Deep Espresso */
+  --color-cream: #FDF8F3;
+  --color-cream-dark: #F5EDE4;
+  --color-beige: #E8DFD5;
+  --color-beige-soft: #F0E9E1;
+  --color-espresso: #2C1810;
+  --color-espresso-light: #4A3428;
+  --color-slate: #64748B;
+  --color-slate-light: #94A3B8;
+  --color-warm-white: #FFFBF7;
+  
+  /* Typography */
+  --font-sans: 'Inter', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  
+  /* Spacing */
+  --section-padding: 6rem;
+  --container-max: 1280px;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-espresso);
+  color: var(--color-cream);
+}
+
+/* Smooth transitions for interactive elements */
+a, button {
+  transition: all 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-espresso-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-espresso);
+}
+
+/* Logo placeholder styling */
+#logo-placeholder {
+  min-width: 120px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#logo-placeholder img {
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(44, 24, 16, 0.15);
+}

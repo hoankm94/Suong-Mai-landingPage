@@ -1,17 +1,459 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/siteConfig';
+import {
+  MapPin,
+  Phone,
+  MessageCircle,
+  Clock,
+  Facebook,
+  Instagram,
+  Coffee,
+  Warehouse,
+  ChevronRight,
+  ExternalLink,
+  Mail,
+  Menu,
+} from '../components/Icons';
 
+const { 
+  brandName, 
+  tagline, 
+  phone, 
+  zalo, 
+  hours, 
+  address, 
+  links, 
+  hero, 
+  cafe, 
+  wholesale, 
+  footer 
+} = siteConfig;
+
+const fullAddress = `${address.street}, ${address.district}, ${address.city}`;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER / NAVIGATION
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-beige">
+    <nav class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Logo Placeholder -->
+        <div id="logo-placeholder" class="flex items-center gap-3">
+          <img src="/Logo Cafe Suong Mai-nobg.png" alt="Sương Mai" class="h-10 w-auto" />
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#cafe" class="text-espresso-light hover:text-espresso transition-colors font-medium">
+            The Café
+          </a>
+          <a href="#wholesale" class="text-espresso-light hover:text-espresso transition-colors font-medium">
+            Wholesale
+          </a>
+          <a href="#contact" class="text-espresso-light hover:text-espresso transition-colors font-medium">
+            Contact
+          </a>
+          <a 
+            href={links.googleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-espresso text-cream px-5 py-2.5 rounded-full hover:bg-espresso-light transition-colors font-medium"
+          >
+            <MapPin className="w-4 h-4" client:load />
+            Find Us
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button 
+          id="mobile-menu-btn"
+          class="md:hidden p-2 text-espresso hover:bg-beige rounded-lg transition-colors"
+          aria-label="Toggle menu"
+        >
+          <Menu className="w-6 h-6" client:load />
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="md:hidden hidden pt-4 pb-2 border-t border-beige mt-4">
+        <div class="flex flex-col gap-4">
+          <a href="#cafe" class="text-espresso-light hover:text-espresso transition-colors font-medium py-2">
+            The Café
+          </a>
+          <a href="#wholesale" class="text-espresso-light hover:text-espresso transition-colors font-medium py-2">
+            Wholesale
+          </a>
+          <a href="#contact" class="text-espresso-light hover:text-espresso transition-colors font-medium py-2">
+            Contact
+          </a>
+          <a 
+            href={links.googleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-espresso text-cream px-5 py-3 rounded-full hover:bg-espresso-light transition-colors font-medium"
+          >
+            <MapPin className="w-4 h-4" client:load />
+            Find Us
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="min-h-screen flex items-center justify-center pt-20 pb-16 px-6 bg-gradient-to-b from-warm-white to-cream">
+      <div class="max-w-6xl mx-auto text-center">
+        <!-- Eyebrow -->
+        <p class="text-slate text-sm uppercase tracking-[0.2em] mb-6 animate-fade-in-up opacity-0">
+          {tagline}
+        </p>
+        
+        <!-- Main Headline -->
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-espresso leading-tight mb-8 animate-fade-in-up opacity-0 animation-delay-100">
+          {hero.headline}
+        </h1>
+        
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-espresso-light max-w-2xl mx-auto mb-12 animate-fade-in-up opacity-0 animation-delay-200">
+          {hero.subheadline}
+        </p>
+        
+        <!-- Dual CTA - Split Visual -->
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto animate-fade-in-up opacity-0 animation-delay-300">
+          <!-- Café Experience Card -->
+          <a 
+            href="#cafe"
+            class="group relative bg-white p-8 rounded-2xl border border-beige hover-lift overflow-hidden"
+          >
+            <div class="absolute top-0 right-0 w-32 h-32 bg-beige-soft rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+            <div class="relative">
+              <div class="w-14 h-14 bg-cream-dark rounded-xl flex items-center justify-center mb-4 group-hover:bg-beige transition-colors">
+                <Coffee className="w-7 h-7 text-espresso" client:load />
+              </div>
+              <h3 class="text-xl font-semibold text-espresso mb-2">{hero.cafeLabel}</h3>
+              <p class="text-slate text-sm">Modern comfort, nostalgic soul</p>
+              <div class="mt-4 inline-flex items-center gap-1 text-espresso font-medium text-sm group-hover:gap-2 transition-all">
+                Explore
+                <ChevronRight className="w-4 h-4" client:load />
+              </div>
+            </div>
+          </a>
+          
+          <!-- Wholesale Supply Card -->
+          <a 
+            href="#wholesale"
+            class="group relative bg-espresso p-8 rounded-2xl hover-lift overflow-hidden"
+          >
+            <div class="absolute top-0 right-0 w-32 h-32 bg-espresso-light rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+            <div class="relative">
+              <div class="w-14 h-14 bg-espresso-light rounded-xl flex items-center justify-center mb-4 group-hover:bg-slate transition-colors">
+                <Warehouse className="w-7 h-7 text-cream" client:load />
+              </div>
+              <h3 class="text-xl font-semibold text-cream mb-2">{hero.wholesaleLabel}</h3>
+              <p class="text-slate-light text-sm">Premium beans for your business</p>
+              <div class="mt-4 inline-flex items-center gap-1 text-cream font-medium text-sm group-hover:gap-2 transition-all">
+                Learn More
+                <ChevronRight className="w-4 h-4" client:load />
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CAFÉ SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="cafe" class="py-24 px-6 bg-cream">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Content -->
+          <div>
+            <p class="text-slate text-sm uppercase tracking-[0.2em] mb-4">
+              {cafe.title}
+            </p>
+            <h2 class="text-3xl md:text-5xl font-bold text-espresso mb-6 leading-tight">
+              {cafe.subtitle}
+            </h2>
+            <p class="text-espresso-light text-lg leading-relaxed mb-8 whitespace-pre-line">
+              {cafe.description}
+            </p>
+            
+            <!-- Features -->
+            <ul class="space-y-4 mb-10">
+              {cafe.features.map((feature) => (
+                <li class="flex items-center gap-3 text-espresso">
+                  <span class="w-2 h-2 bg-espresso rounded-full"></span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            
+            <!-- CTAs -->
+            <div class="flex flex-wrap gap-4">
+              <a 
+                href={links.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-espresso text-cream px-6 py-3 rounded-full hover:bg-espresso-light transition-colors font-medium"
+              >
+                <MapPin className="w-5 h-5" client:load />
+                Find Us on Google Maps
+                <ExternalLink className="w-4 h-4" client:load />
+              </a>
+              <a 
+                href={links.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-white text-espresso px-6 py-3 rounded-full border border-beige hover:bg-beige-soft transition-colors font-medium"
+              >
+                <Facebook className="w-5 h-5" client:load />
+                Follow on Facebook
+              </a>
+            </div>
+          </div>
+          
+          <!-- Visual Placeholder -->
+          <div class="relative">
+            <div class="aspect-[4/5] bg-beige-soft rounded-3xl overflow-hidden">
+              <!-- 
+                ══════════════════════════════════════════════════════════
+                ADD YOUR CAFÉ IMAGE HERE
+                Replace this placeholder with:
+                <img src="/cafe-image.jpg" alt="Café Interior" class="w-full h-full object-cover" />
+                ══════════════════════════════════════════════════════════
+              -->
+              <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-beige-soft to-beige">
+                <div class="text-center p-8">
+                  <Coffee className="w-16 h-16 text-espresso-light mx-auto mb-4 opacity-50" client:load />
+                  <p class="text-espresso-light text-sm">Café Image Placeholder</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative Element -->
+            <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-cream-dark rounded-3xl -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WHOLESALE SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="wholesale" class="py-24 px-6 bg-espresso text-cream">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Visual Placeholder -->
+          <div class="order-2 lg:order-1 relative">
+            <div class="aspect-[4/5] bg-espresso-light rounded-3xl overflow-hidden">
+              <!-- 
+                ══════════════════════════════════════════════════════════
+                ADD YOUR BEANS/WHOLESALE IMAGE HERE
+                Replace this placeholder with:
+                <img src="/beans-image.jpg" alt="Coffee Beans" class="w-full h-full object-cover" />
+                ══════════════════════════════════════════════════════════
+              -->
+              <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-espresso-light to-espresso">
+                <div class="text-center p-8">
+                  <Warehouse className="w-16 h-16 text-cream mx-auto mb-4 opacity-50" client:load />
+                  <p class="text-cream/60 text-sm">Beans Image Placeholder</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative Element -->
+            <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-espresso-light rounded-3xl -z-10"></div>
+          </div>
+          
+          <!-- Content -->
+          <div class="order-1 lg:order-2">
+            <p class="text-slate-light text-sm uppercase tracking-[0.2em] mb-4">
+              Wholesale Supply
+            </p>
+            <h2 class="text-3xl md:text-5xl font-bold text-cream mb-6 leading-tight">
+              {wholesale.subtitle}
+            </h2>
+            <p class="text-slate-light text-lg leading-relaxed mb-8 whitespace-pre-line">
+              {wholesale.description}
+            </p>
+            
+            <!-- Features -->
+            <ul class="space-y-4 mb-10">
+              {wholesale.features.map((feature) => (
+                <li class="flex items-center gap-3 text-cream">
+                  <span class="w-2 h-2 bg-cream rounded-full"></span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            
+            <!-- Contact Options -->
+            <div class="bg-espresso-light rounded-2xl p-6 mb-8">
+              <h3 class="text-lg font-semibold text-cream mb-4">{wholesale.ctaText}</h3>
+              <div class="space-y-3">
+                <!-- Phone -->
+                <a 
+                  href={`tel:${phone.replace(/\s/g, '')}`}
+                  class="flex items-center gap-3 text-cream hover:text-slate-light transition-colors group"
+                >
+                  <div class="w-10 h-10 bg-espresso rounded-lg flex items-center justify-center group-hover:bg-slate transition-colors">
+                    <Phone className="w-5 h-5" client:load />
+                  </div>
+                  <span>{phone}</span>
+                </a>
+                
+                <!-- Zalo -->
+                <a 
+                  href={links.zaloChat}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-3 text-cream hover:text-slate-light transition-colors group"
+                >
+                  <div class="w-10 h-10 bg-espresso rounded-lg flex items-center justify-center group-hover:bg-slate transition-colors">
+                    <MessageCircle className="w-5 h-5" client:load />
+                  </div>
+                  <span>Chat on Zalo: {zalo}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACT / LOCATION SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="py-24 px-6 bg-cream-dark">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-espresso mb-12">
+          Visit Us Today
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+          <!-- Hours -->
+          <div class="bg-white p-6 rounded-2xl border border-beige">
+            <div class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Clock className="w-6 h-6 text-espresso" client:load />
+            </div>
+            <h3 class="font-semibold text-espresso mb-2">Hours</h3>
+            <p class="text-espresso-light">{hours.days}</p>
+            <p class="text-espresso font-medium">{hours.open} – {hours.close}</p>
+          </div>
+          
+          <!-- Location -->
+          <div class="bg-white p-6 rounded-2xl border border-beige">
+            <div class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center mx-auto mb-4">
+              <MapPin className="w-6 h-6 text-espresso" client:load />
+            </div>
+            <h3 class="font-semibold text-espresso mb-2">Location</h3>
+            <p class="text-espresso-light text-sm">{fullAddress}</p>
+          </div>
+          
+          <!-- Contact -->
+          <div class="bg-white p-6 rounded-2xl border border-beige">
+            <div class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Phone className="w-6 h-6 text-espresso" client:load />
+            </div>
+            <h3 class="font-semibold text-espresso mb-2">Contact</h3>
+            <a href={`tel:${phone.replace(/\s/g, '')}`} class="text-espresso-light hover:text-espresso transition-colors">
+              {phone}
+            </a>
+          </div>
+        </div>
+        
+        <!-- Map CTA -->
+        <a 
+          href={links.googleMaps}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-espresso text-cream px-8 py-4 rounded-full hover:bg-espresso-light transition-colors font-medium text-lg"
+        >
+          <MapPin className="w-5 h-5" client:load />
+          Open in Google Maps
+          <ExternalLink className="w-4 h-4" client:load />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="py-12 px-6 bg-espresso text-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-espresso-light rounded-full flex items-center justify-center">
+            <Coffee className="w-5 h-5 text-cream" client:load />
+          </div>
+          <span class="text-xl font-semibold text-cream">{brandName}</span>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="flex items-center gap-4">
+          <a 
+            href={links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-10 h-10 bg-espresso-light rounded-full flex items-center justify-center hover:bg-slate transition-colors"
+            aria-label="Facebook"
+          >
+            <Facebook className="w-5 h-5 text-cream" client:load />
+          </a>
+          <a 
+            href={links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-10 h-10 bg-espresso-light rounded-full flex items-center justify-center hover:bg-slate transition-colors"
+            aria-label="Instagram"
+          >
+            <Instagram className="w-5 h-5 text-cream" client:load />
+          </a>
+          <a 
+            href={links.zaloChat}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-10 h-10 bg-espresso-light rounded-full flex items-center justify-center hover:bg-slate transition-colors"
+            aria-label="Zalo"
+          >
+            <MessageCircle className="w-5 h-5 text-cream" client:load />
+          </a>
+        </div>
+        
+        <!-- Copyright -->
+        <p class="text-slate-light text-sm">
+          © {footer.copyrightYear} {brandName}. {footer.copyrightText}
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  // Mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close menu when clicking on a link
+      const menuLinks = mobileMenu.querySelectorAll('a');
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+  });
+</script>
