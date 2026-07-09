@@ -2,19 +2,45 @@
 
 /* ═══════════════════════════════════════════════════════════════
    CUSTOM THEME CONFIGURATION
+   Retro Coffee Brand - Minimalist, Elegant, Modern
    ═══════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* Color Palette - Warm Neutrals & Deep Espresso */
-  --color-cream: #FDF8F3;
-  --color-cream-dark: #F5EDE4;
-  --color-beige: #E8DFD5;
-  --color-beige-soft: #F0E9E1;
-  --color-espresso: #2C1810;
-  --color-espresso-light: #4A3428;
-  --color-slate: #64748B;
-  --color-slate-light: #94A3B8;
-  --color-warm-white: #FFFBF7;
+  /* ─────────────────────────────────────────────────────────────
+     LOGO COLORS (Retro Bold Accents)
+     ───────────────────────────────────────────────────────────── */
+  --color-brand-red: #ba1323;
+  --color-brand-red-hover: #9a1020;
+  --color-brand-green: #00a650;
+  --color-brand-green-dark: #008a42;
+  --color-brand-yellow: #fff200;
+  --color-brand-yellow-soft: #fff566;
+  
+  /* ─────────────────────────────────────────────────────────────
+     BACKGROUNDS (Warm, Nostalgic Paper Feel)
+     ───────────────────────────────────────────────────────────── */
+  --color-cream: #faf7f2;
+  --color-cream-warm: #fdf5eb;
+  --color-cream-dark: #f0ebe3;
+  --color-beige: #e8e0d5;
+  --color-beige-soft: #f2ebe2;
+  --color-warm-white: #fffbf7;
+  
+  /* ─────────────────────────────────────────────────────────────
+     TYPOGRAPHY (Deep Charcoal/Coffee Brown - No Pure Black)
+     ───────────────────────────────────────────────────────────── */
+  --color-charcoal: #2d2926;
+  --color-charcoal-light: #4a4543;
+  --color-coffee-brown: #3d3229;
+  --color-coffee-light: #5c5047;
+  --color-muted: #7a736d;
+  --color-muted-light: #a39e98;
+  
+  /* ─────────────────────────────────────────────────────────────
+     FOOTER (Dark Elegant Base)
+     ───────────────────────────────────────────────────────────── */
+  --color-footer-bg: #1a0f0a;
+  --color-footer-accent: #2d1f18;
   
   /* Typography */
   --font-sans: 'Inter', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -32,16 +58,16 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--color-cream);
-  color: var(--color-espresso);
+  color: var(--color-charcoal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
+/* Selection - Brand Red Accent */
 ::selection {
-  background-color: var(--color-espresso);
-  color: var(--color-cream);
+  background-color: var(--color-brand-red);
+  color: white;
 }
 
 /* Smooth transitions for interactive elements */
@@ -59,12 +85,12 @@ a, button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-espresso-light);
+  background: var(--color-coffee-light);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-espresso);
+  background: var(--color-charcoal);
 }
 
 /* Logo placeholder styling */
@@ -123,5 +149,44 @@ a, button {
 
 .hover-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(44, 24, 16, 0.15);
+  box-shadow: 0 12px 24px -8px rgba(45, 41, 38, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BRAND BUTTON STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Primary CTA Button - Brand Red with Yellow Hover Glow */
+.btn-primary {
+  background-color: var(--color-brand-red);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-red-hover);
+  box-shadow: 0 0 20px rgba(255, 242, 0, 0.3), 0 4px 12px rgba(186, 19, 35, 0.25);
+}
+
+/* Secondary Button - Outlined with Green Accent */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-charcoal);
+  border: 2px solid var(--color-brand-green);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-brand-green);
+  color: white;
+}
+
+/* Icon styling with Brand Green */
+.icon-accent {
+  color: var(--color-brand-green);
+}
+
+/* Divider line with Brand Green */
+.divider-accent {
+  border-color: var(--color-brand-green);
 }
